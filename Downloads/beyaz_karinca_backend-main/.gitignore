@@ -1,0 +1,21 @@
+.idea/
+.vscode/
+node_modules/
+dist/
+tmp/
+temp/
+.env.local
+.env.development
+.env.staging
+.env.production
+tsconfig.tsbuildinfo
+.DS_STORE
+
+package-lock.json
+
+.yarn.lock
+
+# Sensitive credentials - never commit
+src/config/serviceAccountKey.json
+*.pem
+*.key
