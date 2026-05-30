@@ -6,12 +6,13 @@ import { AccountController } from "../controllers/account.controller";
 import { SessionHandler } from "../middleware/session-handler";
 import { AsyncWrapper } from "../middleware/async-handler";
 import { signInValidation, signUpValidation, accountUpdateValidation } from "../middleware/validation.middleware";
+import { AdminOnly, AdminOrDealer } from "../middleware/role-handler";
 
 export const AccountRouter = Router();
 
 AccountRouter.post(
   "/update",
-  [SessionHandler, accountUpdateValidation],
+  [SessionHandler, AdminOnly, accountUpdateValidation],
   AsyncWrapper(AccountController.update)
 );
 
@@ -21,31 +22,31 @@ AccountRouter.post("/signin", [signInValidation], AsyncWrapper(AccountController
 
 AccountRouter.post(
   "/signup",
-  [SessionHandler, signUpValidation],
+  [SessionHandler, AdminOnly, signUpValidation],
   AsyncWrapper(AccountController.signUp)
 );
 
 AccountRouter.post(
   "/getAll",
-  [SessionHandler],
+  [SessionHandler, AdminOnly],
   AsyncWrapper(AccountController.getAll)
 );
 
 AccountRouter.post(
   "/getAllPersonnel",
-  [SessionHandler],
+  [SessionHandler, AdminOrDealer],
   AsyncWrapper(AccountController.getAllPersonnel)
 );
 
 AccountRouter.post(
   "/get",
-  [SessionHandler],
+  [SessionHandler, AdminOrDealer],
   AsyncWrapper(AccountController.get)
 );
 
 AccountRouter.post(
   "/delete",
-  [SessionHandler],
+  [SessionHandler, AdminOnly],
   AsyncWrapper(AccountController.delete)
 );
 
