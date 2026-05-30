@@ -156,13 +156,15 @@ export class AccountController {
 
   static async getAll(req: Request, res: AccountResponse) {
     const account = res.locals.account;
-    const accounts = await AccountService.getAll(account);
+    const { page, limit } = req.body as { page?: number; limit?: number };
+    const accounts = await AccountService.getAll(account, { page, limit });
     res.json(accounts);
   }
 
   static async getAllPersonnel(req: Request, res: AccountResponse) {
     const account = res.locals.account;
-    const accounts = await AccountService.getAllPersonell(account);
+    const { page, limit } = req.body as { page?: number; limit?: number };
+    const accounts = await AccountService.getAllPersonell(account, { page, limit });
     res.json(accounts);
   }
 
